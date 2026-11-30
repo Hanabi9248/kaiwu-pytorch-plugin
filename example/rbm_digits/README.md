@@ -37,9 +37,11 @@ rbm_digits/
 ## Data
 
 The example uses `sklearn.datasets.load_digits` (8x8 images, 10 classes).
-Each image is expanded by shifting it up / down / left / right (5x total
-samples), normalized with `MinMaxScaler`, and split into 80% train / 20%
-test (`random_state=42`).
+It splits the original images into 80% training and 20% test data
+(`random_state=42`). Each training image is kept and shifted in four
+directions, producing five samples per original training image.
+`MinMaxScaler` is fitted on the augmented training data and applied
+to the unaugmented test images.
 
 ## Training
 

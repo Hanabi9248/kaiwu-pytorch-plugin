@@ -16,7 +16,11 @@ dbn_digits/
 
 ## Data
 
-Same pipeline as `rbm_digits`: `sklearn.datasets.load_digits` (8x8), four-direction shift augmentation (5x), `MinMaxScaler` normalization, 80% / 20% split (`random_state=42`).
+As in `rbm_digits`, the original 8x8 images from `sklearn.datasets.load_digits`
+are split into 80% training and 20% test data (`random_state=42`).
+Only the training images receive four shifted copies each. The
+`MinMaxScaler` fitted on the augmented training data is also used
+to transform the unaugmented test images.
 
 ## Training
 
